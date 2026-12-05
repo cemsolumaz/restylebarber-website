@@ -1,0 +1,15 @@
+{
+  "name": "restyle-barber",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website for Restyle Barber in Exeter, United Kingdom (restylebarber.co.uk)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
