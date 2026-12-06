@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AssetImage } from '../components/AssetImage';
 import { Layout } from '../components/Layout';
@@ -6,45 +6,28 @@ import { MirrorRevealHero } from '../components/MirrorRevealHero';
 import { Reveal } from '../components/Reveal';
 import { businessConfig, isShopOpenNowLondon } from '../data/businessConfig';
 import { LOOKBOOK_STYLES } from '../data/lookbook';
-import { useBookingConfig } from '../hooks/useBookingConfig';
+import { SERVICES } from '../data/services';
 
 interface HomePageProps {
   devOverlay: boolean;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
-  const { config } = useBookingConfig();
-  const heroActionRef = useRef<HTMLDivElement | null>(null);
-  const [showStickyMobileBook, setShowStickyMobileBook] = useState(false);
-
   useEffect(() => {
     document.title = 'Re-Style Barber — Men’s Barbershop in Exeter';
   }, []);
 
-  useEffect(() => {
-    const el = heroActionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        setShowStickyMobileBook(!entry.isIntersecting);
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   const openStatus = isShopOpenNowLondon(businessConfig);
   const loc = businessConfig.verifiedLocation;
+  const telHref = loc.phone ? `tel:${loc.phone.replace(/[^+\d]/g, '')}` : '';
   const featuredPrimary = LOOKBOOK_STYLES[0]; // Low taper
   const featuredSideA = LOOKBOOK_STYLES[1]; // Mid skin fade
   const featuredSideB = LOOKBOOK_STYLES[4]; // Curly taper
 
   return (
-    <Layout showMobileStickyBook={showStickyMobileBook} devOverlay={devOverlay}>
+    <Layout devOverlay={devOverlay}>
       {/* SCENE A — THE MIRROR */}
-      <MirrorRevealHero showOverlay={devOverlay} heroActionRef={heroActionRef} />
+      <MirrorRevealHero showOverlay={devOverlay} />
 
       {/* SCENE B — THE CUT LIST */}
       <section className="section surface-ivory on-dark" aria-labelledby="cut-list-heading">
@@ -56,16 +39,10 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
                 Cuts &amp; prices
               </h2>
             </div>
-
-            {config.demoMode && (
-              <p className="demo-pill" role="note">
-                {businessConfig.demoNotice}
-              </p>
-            )}
           </Reveal>
 
           <ul className="cut-list" aria-label="Services and prices">
-            {config.services.map((service, idx) => (
+            {SERVICES.map((service, idx) => (
               <li key={service.id}>
                 <Reveal delayMs={idx * 55} className="cut-row">
                   <div>
@@ -77,13 +54,6 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
                       <span className="cut-duration">{service.durationMin} min</span>
                       <span className="cut-price">£{service.pricePounds}</span>
                     </div>
-                    <Link
-                      className="btn btn-oxblood btn-sm"
-                      to={`/book?service=${encodeURIComponent(service.id)}`}
-                      aria-label={`Book this service: ${service.name}`}
-                    >
-                      Book this service
-                    </Link>
                   </div>
                 </Reveal>
               </li>
@@ -101,8 +71,8 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
               Find your look
             </h2>
             <p className="lead muted">
-              Pick a reference before you sit down. Each look includes what to ask for and carries
-              straight into your booking.
+              Pick a reference before you sit down. Each look includes what to ask for and a
+              distraction-free screen you can show your barber.
             </p>
           </Reveal>
 
@@ -162,7 +132,7 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
             </p>
             <p>
               Every cut in our lookbook opens a clean, distraction-free reference card you can show
-              your barber on your phone — or attach straight to your appointment.
+              your barber on your phone.
             </p>
             <div style={{ marginTop: '1.5rem' }}>
               <Link className="editorial-link" to="/lookbook/low-taper">
@@ -182,15 +152,17 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
               Exeter, Devon
             </h2>
             <p className="lead muted">
-              Book your chair online in under a minute, or check location and hours before you head
-              over.
+              Find us on Iron Bridge in Exeter, call the shop directly or check directions before
+              you head over.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.75rem' }}>
-              <Link className="btn btn-oxblood" to="/book">
-                Book an appointment
-              </Link>
+              {telHref && (
+                <a className="btn btn-oxblood" href={telHref}>
+                  Call {loc.phone}
+                </a>
+              )}
               <Link className="btn btn-outline-light" to="/visit">
-                Location &amp; hours
+                Location &amp; details
               </Link>
             </div>
           </div>
@@ -212,7 +184,7 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
                 <span>
                   {loc.streetAddress
                     ? `${loc.streetAddress}, ${loc.city}${loc.postcode ? ` ${loc.postcode}` : ''}, United Kingdom`
-                    : `${loc.city}, ${loc.county} (full street address pending owner confirmation)`}
+                    : `${loc.city}, ${loc.county}`}
                 </span>
               </li>
 
@@ -223,10 +195,10 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
                 </li>
               )}
 
-              {loc.phone && (
+              {telHref && (
                 <li>
                   <span className="visit-meta-label">Telephone</span>
-                  <a className="editorial-link" href={`tel:${loc.phone.replace(/[^+\d]/g, '')}`}>
+                  <a className="editorial-link" href={telHref}>
                     {loc.phone}
                   </a>
                 </li>

@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { AssetImage } from '../components/AssetImage';
 import { Layout } from '../components/Layout';
 import { getLookbookStyle } from '../data/lookbook';
-import { useBookingConfig } from '../hooks/useBookingConfig';
+import { SERVICES } from '../data/services';
 
 interface StyleDetailPageProps {
   devOverlay: boolean;
@@ -12,7 +12,6 @@ interface StyleDetailPageProps {
 export const StyleDetailPage: React.FC<StyleDetailPageProps> = ({ devOverlay }) => {
   const { style: slug } = useParams<{ style: string }>();
   const style = getLookbookStyle(slug);
-  const { config } = useBookingConfig();
 
   const [angleIndex, setAngleIndex] = useState(0);
   const [wiping, setWiping] = useState(false);
@@ -63,14 +62,14 @@ export const StyleDetailPage: React.FC<StyleDetailPageProps> = ({ devOverlay }) 
 
   const activeAngle = style.angles[angleIndex] || style.angles[0];
   const mappedService = style.mappedServiceId
-    ? config.services.find((s) => s.id === style.mappedServiceId)
+    ? SERVICES.find((s) => s.id === style.mappedServiceId)
     : undefined;
 
   const handleSelectAngle = (idx: number) => {
     if (idx === angleIndex) return;
     setAngleIndex(idx);
     setWiping(true);
-    window.setTimeout(() => setWiping(false), 360);
+    window.setTimeout(() => setWiping(false), 380);
   };
 
   const handleCopyLink = async () => {
@@ -152,22 +151,12 @@ export const StyleDetailPage: React.FC<StyleDetailPageProps> = ({ devOverlay }) 
                 >
                   Copy link
                 </button>
-
-                {mappedService && (
-                  <Link
-                    className="btn btn-oxblood"
-                    to={`/book?service=${encodeURIComponent(mappedService.id)}&style=${encodeURIComponent(style.slug)}`}
-                  >
-                    Book this look
-                  </Link>
-                )}
               </div>
 
               {mappedService && (
                 <p className="muted" style={{ marginTop: '0.85rem', fontSize: '0.88rem' }}>
                   Suggested service: <strong>{mappedService.name}</strong> ({mappedService.durationMin}{' '}
-                  min · £{mappedService.pricePounds}). You can change the service at any point
-                  during booking.
+                  min · £{mappedService.pricePounds}).
                 </p>
               )}
 

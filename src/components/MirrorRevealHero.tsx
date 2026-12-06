@@ -223,14 +223,14 @@ export const MirrorRevealHero: React.FC<MirrorRevealHeroProps> = ({
               EXETER.
             </h1>
             <p className="hero-support">
-              Find your next cut and book a chair at Re-Style Barber.
+              Find your next cut at Re-Style Barber in Exeter.
             </p>
             <div className="hero-actions" ref={heroActionRef}>
-              <Link className="btn btn-light" to="/book">
-                Book an appointment
-              </Link>
-              <Link className="btn btn-outline-light" to="/cuts">
+              <Link className="btn btn-light" to="/cuts">
                 Explore the cuts
+              </Link>
+              <Link className="btn btn-outline-light" to="/lookbook">
+                Explore the lookbook
               </Link>
             </div>
           </div>

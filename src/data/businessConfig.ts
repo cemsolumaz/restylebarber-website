@@ -14,20 +14,6 @@ export interface BusinessConfig {
   canonicalOrigin: string;
   locale: string;
   timezone: string;
-  /**
-   * Local demo mode enables the first-party SQLite booking engine with
-   * clearly labelled illustrative demo prices, hours and barbers.
-   * Switch to false once verified live business data is entered below.
-   */
-  demoMode: boolean;
-  externalBookingProvider: {
-    enabled: boolean;
-    name: string;
-    url: string;
-    supportsServiceParam: boolean;
-    serviceParamName: string;
-    supportsStyleRefField: boolean;
-  };
   verifiedLocation: {
     streetAddress: string;
     postcode: string;
@@ -39,7 +25,6 @@ export interface BusinessConfig {
     openingHours: VerifiedHoursRow[];
     exceptionalClosures: string[];
   };
-  demoNotice: string;
 }
 
 export const businessConfig: BusinessConfig = {
@@ -50,15 +35,6 @@ export const businessConfig: BusinessConfig = {
   canonicalOrigin: 'https://restylebarber.co.uk',
   locale: 'en-GB',
   timezone: 'Europe/London',
-  demoMode: true,
-  externalBookingProvider: {
-    enabled: false,
-    name: '',
-    url: '',
-    supportsServiceParam: false,
-    serviceParamName: 'service',
-    supportsStyleRefField: false,
-  },
   verifiedLocation: {
     streetAddress: '5 Iron Bridge',
     postcode: 'EX4 3RB',
@@ -71,8 +47,6 @@ export const businessConfig: BusinessConfig = {
     openingHours: [],
     exceptionalClosures: [],
   },
-  demoNotice:
-    'Local preview mode: illustrative demo prices, barbers and schedule are active for end-to-end booking tests. Verified shop address, hours and final prices will replace demo fixtures before live launch.',
 };
 
 export function isShopOpenNowLondon(config: BusinessConfig): {

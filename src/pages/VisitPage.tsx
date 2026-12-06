@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { AssetImage } from '../components/AssetImage';
 import { Layout } from '../components/Layout';
 import { businessConfig, isShopOpenNowLondon } from '../data/businessConfig';
@@ -98,11 +97,16 @@ export const VisitPage: React.FC<VisitPageProps> = ({ devOverlay }) => {
                 )}
               </ul>
 
-              <div style={{ marginTop: '1.75rem' }}>
-                <Link className="btn btn-oxblood" to="/book">
-                  Book an appointment
-                </Link>
-              </div>
+              {loc.phone && (
+                <div style={{ marginTop: '1.75rem' }}>
+                  <a
+                    className="btn btn-oxblood"
+                    href={`tel:${loc.phone.replace(/[^+\d]/g, '')}`}
+                  >
+                    Call {loc.phone}
+                  </a>
+                </div>
+              )}
             </div>
 
             <div style={{ borderRadius: '3px', overflow: 'hidden' }}>

@@ -4,18 +4,17 @@ import { businessConfig } from '../data/businessConfig';
 
 interface LayoutProps {
   children: React.ReactNode;
-  showMobileStickyBook?: boolean;
   devOverlay?: boolean;
 }
 
 export const Layout: React.FC<LayoutProps> = ({
   children,
-  showMobileStickyBook = false,
   devOverlay = false,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [inputFocused, setInputFocused] = useState(false);
   const location = useLocation();
+  const phone = businessConfig.verifiedLocation.phone;
+  const telHref = phone ? `tel:${phone.replace(/[^+\d]/g, '')}` : '';
 
   useEffect(() => {
     setMenuOpen(false);
@@ -30,31 +29,6 @@ export const Layout: React.FC<LayoutProps> = ({
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
-
-  // Hide mobile sticky bar while an input/select/textarea is focused (mobile keyboard)
-  useEffect(() => {
-    const onFocusIn = (e: FocusEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      const tag = target.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
-        setInputFocused(true);
-      }
-    };
-    const onFocusOut = () => setInputFocused(false);
-    document.addEventListener('focusin', onFocusIn);
-    document.addEventListener('focusout', onFocusOut);
-    return () => {
-      document.removeEventListener('focusin', onFocusIn);
-      document.removeEventListener('focusout', onFocusOut);
-    };
-  }, []);
-
-  const suppressSticky =
-    location.pathname.startsWith('/book') ||
-    location.pathname.startsWith('/staff') ||
-    inputFocused ||
-    menuOpen;
 
   return (
     <>
@@ -101,9 +75,11 @@ export const Layout: React.FC<LayoutProps> = ({
                 <NavLink to="/visit">Visit us</NavLink>
               </li>
             </ul>
-            <Link className="btn btn-oxblood btn-sm" to="/book">
-              Book an appointment
-            </Link>
+            {telHref && (
+              <a className="btn btn-oxblood btn-sm" href={telHref}>
+                Call {phone}
+              </a>
+            )}
           </nav>
         </div>
       </header>
@@ -111,14 +87,6 @@ export const Layout: React.FC<LayoutProps> = ({
       <main id="main-content" key={location.pathname} className="page-transition">
         {children}
       </main>
-
-      {showMobileStickyBook && !suppressSticky && (
-        <div className="mobile-sticky-book on-dark" role="region" aria-label="Quick booking">
-          <Link className="btn btn-oxblood" to="/book">
-            Book an appointment
-          </Link>
-        </div>
-      )}
 
       <footer className="site-footer on-dark">
         <div className="container">
@@ -137,8 +105,6 @@ export const Layout: React.FC<LayoutProps> = ({
               <Link to="/cuts">Cuts &amp; prices</Link>
               <Link to="/lookbook">Lookbook</Link>
               <Link to="/visit">Visit us</Link>
-              <Link to="/book">Book an appointment</Link>
-              <Link to="/staff">Staff diary</Link>
               {import.meta.env.DEV && <Link to="/asset-registry">Asset registry</Link>}
             </nav>
           </div>

@@ -1,9 +1,8 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { restyleBookingPlugin } from './server/viteBookingPlugin.mjs';
 
 export default defineConfig({
-  plugins: [react(), restyleBookingPlugin()],
+  plugins: [react()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,
