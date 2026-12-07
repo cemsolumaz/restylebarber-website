@@ -40,8 +40,7 @@ export const businessConfig: BusinessConfig = {
     postcode: 'EX4 3RB',
     city: 'Exeter',
     county: 'Devon',
-    directionsUrl:
-      'https://www.google.com/maps/search/?api=1&query=5+Iron+Bridge,+Exeter+EX4+3RB,+United+Kingdom',
+    directionsUrl: 'https://maps.app.goo.gl/bp6w2omDkBg23TPj9',
     phone: '+44 7482 636566',
     email: '',
     openingHours: [],
