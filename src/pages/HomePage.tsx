@@ -20,9 +20,9 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
   const openStatus = isShopOpenNowLondon(businessConfig);
   const loc = businessConfig.verifiedLocation;
   const telHref = loc.phone ? `tel:${loc.phone.replace(/[^+\d]/g, '')}` : '';
-  const featuredPrimary = LOOKBOOK_STYLES[0]; // Low taper
-  const featuredSideA = LOOKBOOK_STYLES[1]; // Mid skin fade
-  const featuredSideB = LOOKBOOK_STYLES[4]; // Curly taper
+  const featuredPrimary = LOOKBOOK_STYLES[0]; // Haircut
+  const featuredSideA = LOOKBOOK_STYLES[1]; // Skin Fade
+  const featuredSideB = LOOKBOOK_STYLES[6]; // Beard Trim
 
   return (
     <Layout devOverlay={devOverlay}>
@@ -137,7 +137,7 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
               your barber on your phone.
             </p>
             <div style={{ marginTop: '1.5rem' }}>
-              <Link className="editorial-link" to="/lookbook/low-taper">
+              <Link className="editorial-link" to="/lookbook/haircut">
                 Try “Show this to your barber”
               </Link>
             </div>

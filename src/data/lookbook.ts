@@ -13,95 +13,103 @@ export interface LookbookStyle {
   angles: LookbookAngle[];
   description: string;
   whatToAskFor: string;
-  /**
-   * Owner-approved mapping to a bookable service ID.
-   * Style inspiration and bookable services remain separate data types:
-   * multiple looks can map to one service, and a photo never determines a price.
-   */
   mappedServiceId: string | null;
 }
 
 export const LOOKBOOK_STYLES: LookbookStyle[] = [
   {
-    slug: 'low-taper',
-    title: 'Low taper with a natural finish',
-    shortTitle: 'LOW TAPER',
-    homeLinkLabel: 'See the low taper',
+    slug: 'haircut',
+    title: 'Haircut — £18',
+    shortTitle: 'HAIRCUT',
+    homeLinkLabel: 'See the haircut',
     masterSlotId: 'IMG-V002',
     angles: [{ id: 'rear-three-quarter', label: 'Rear three-quarter', slotId: 'IMG-V002' }],
     description:
-      'A clean low graduation tucked tight around the ears and neckline so the sides stay fuller and grow out evenly. Works particularly well on straight to slightly wavy hair worn with natural movement on top.',
+      'Scissor and clipper work tailored to your natural growth pattern, with a clean low taper around the ears and neckline. Keeps balanced length on top so it grows out neatly between visits.',
     whatToAskFor:
-      'Keep the taper low around the ears and neckline. Leave enough length on top for a natural side parting.',
+      'Classic tailored haircut with a low taper around the ears and neckline, leaving natural length on top.',
     mappedServiceId: 'haircut',
   },
   {
-    slug: 'mid-skin-fade',
-    title: 'Mid skin fade with a textured top',
-    shortTitle: 'MID SKIN FADE',
-    homeLinkLabel: 'See the mid skin fade',
+    slug: 'skin-fade',
+    title: 'Skin Fade — £20',
+    shortTitle: 'SKIN FADE',
+    homeLinkLabel: 'See the skin fade',
     masterSlotId: 'IMG-V003',
     angles: [{ id: 'side-three-quarter', label: 'Side three-quarter', slotId: 'IMG-V003' }],
     description:
-      'Blended down to bare skin from mid-temple height for sharp contrast, paired with point-cut texture through the top. Easy to wear with a touch of matte clay or salt spray.',
+      'Seamless blend down to bare skin around the sides and back for crisp contrast, paired with textured length through the top. Easy to style day to day with matte clay or salt spray.',
     whatToAskFor:
-      'Mid skin fade blended cleanly into a short, choppy textured top with a natural front hairline.',
+      'Mid skin fade blended cleanly down to bare skin with textured scissor work on top.',
     mappedServiceId: 'skin-fade',
   },
   {
-    slug: 'french-crop',
-    title: 'French crop with a short fringe',
-    shortTitle: 'FRENCH CROP',
-    homeLinkLabel: 'See the French crop',
-    masterSlotId: 'IMG-V004',
-    angles: [{ id: 'front-three-quarter', label: 'Front three-quarter', slotId: 'IMG-V004' }],
-    description:
-      'Brushed forward into a short, softly textured fringe with tight tapered sides that keep the outline crisp. Low-maintenance and practical for everyday wear without heavy styling.',
-    whatToAskFor:
-      'Short French crop with a lightly textured blunt fringe and tight tapered sides.',
-    mappedServiceId: 'haircut',
-  },
-  {
-    slug: 'classic-scissor-cut',
-    title: 'Classic scissor cut with a side parting',
-    shortTitle: 'CLASSIC SCISSOR CUT',
-    homeLinkLabel: 'See the classic scissor cut',
-    masterSlotId: 'IMG-V005',
-    angles: [{ id: 'side-three-quarter', label: 'Side three-quarter', slotId: 'IMG-V005' }],
-    description:
-      'Tailored entirely with scissors to follow the natural crown and remove bulk without hard clipper lines. Leaves clean, tapered sideburns and a shape that holds together neatly between visits.',
-    whatToAskFor:
-      'All-scissor cut with a natural side parting, medium length on top and soft tapered edges around the ears.',
-    mappedServiceId: 'haircut',
-  },
-  {
-    slug: 'curly-taper',
-    title: 'Curly taper with length through the top',
-    shortTitle: 'CURLY TAPER',
-    homeLinkLabel: 'See the curly taper',
+    slug: 'students',
+    title: 'Students — £16',
+    shortTitle: 'STUDENTS',
+    homeLinkLabel: 'See the student cut',
     masterSlotId: 'IMG-V006',
     angles: [
       { id: 'side-three-quarter', label: 'Side three-quarter', slotId: 'IMG-V006' },
       { id: 'rear-three-quarter', label: 'Back & neckline', slotId: 'IMG-V006-B' },
     ],
     description:
-      'Preserves full natural curl definition and height through the top while tightening the temples and nape into a crisp low taper. Balances clean edges with natural texture.',
+      'Full tailored haircut at our student rate — whether you wear a sharp taper, textured crop or natural curls on top. Cut cleanly to hold its shape between university terms.',
     whatToAskFor:
-      'Low taper at the temples and neckline, keeping natural curly length and shape through the top.',
-    mappedServiceId: 'haircut',
+      'Student haircut with a crisp low taper around the temples and neckline, keeping natural length and texture on top.',
+    mappedServiceId: 'students',
   },
   {
-    slug: 'crew-cut',
-    title: 'Crew cut with a soft taper at the neckline',
-    shortTitle: 'CREW CUT',
-    homeLinkLabel: 'See the crew cut',
+    slug: 'kids-under-12',
+    title: 'Kids Under 12 — £16',
+    shortTitle: 'KIDS UNDER 12',
+    homeLinkLabel: 'See kids under 12',
+    masterSlotId: 'IMG-V008',
+    angles: [{ id: 'side-three-quarter', label: 'Side three-quarter', slotId: 'IMG-V008' }],
+    description:
+      'A clean, patient haircut shaped for comfort and easy everyday brushing. Neat around the ears and collar without harsh lines so it stays tidy for school and weekends.',
+    whatToAskFor:
+      'Neat short sides with soft scissor length on top, easy to brush without product.',
+    mappedServiceId: 'kids-under-12',
+  },
+  {
+    slug: 'oaps',
+    title: 'OAPs — £15',
+    shortTitle: 'OAPS',
+    homeLinkLabel: 'See OAPs cut',
+    masterSlotId: 'IMG-V009',
+    angles: [{ id: 'side-three-quarter', label: 'Side three-quarter', slotId: 'IMG-V009' }],
+    description:
+      'Traditional short back and sides or classic all-scissor cut tailored at our senior rate. Finished with neat sideburns, tidy ear detailing and a natural neckline.',
+    whatToAskFor:
+      'Classic short back and sides with scissor work on top, tidy sideburns and a natural tapered neckline.',
+    mappedServiceId: 'oaps',
+  },
+  {
+    slug: 'clipper-cut',
+    title: 'Clipper Cut — £14',
+    shortTitle: 'CLIPPER CUT',
+    homeLinkLabel: 'See the clipper cut',
     masterSlotId: 'IMG-V007',
     angles: [{ id: 'side-three-quarter', label: 'Side three-quarter', slotId: 'IMG-V007' }],
     description:
-      'Short, structured and balanced slightly longer towards the front hairline so it frames the face cleanly. Finished with a soft neckline taper for a tidy grow-out.',
+      'Even all-over clipper cut finished with clean, tapered edges around the temples and nape. Sharp, practical and completely low-maintenance.',
     whatToAskFor:
-      'Short crew cut slightly longer at the front, with a soft taper around the ears and neckline.',
-    mappedServiceId: 'haircut',
+      'All-over clipper cut at my preferred guard grade with neat tapered edges and a clean neckline.',
+    mappedServiceId: 'clipper-cut',
+  },
+  {
+    slug: 'beard-trim',
+    title: 'Beard Trim — £10',
+    shortTitle: 'BEARD TRIM',
+    homeLinkLabel: 'See the beard trim',
+    masterSlotId: 'IMG-V010',
+    angles: [{ id: 'close-up', label: 'Detail view', slotId: 'IMG-V010' }],
+    description:
+      'Balanced length reduction and structured shaping tailored to your jaw and face shape. Finished with crisp cheek lines and a clean neckline blend.',
+    whatToAskFor:
+      'Even beard trim keeping natural fullness, with a crisp cheek line and clean neckline.',
+    mappedServiceId: 'beard-trim',
   },
 ];
 
