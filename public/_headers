@@ -2,7 +2,7 @@ https://*.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
 /images/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
