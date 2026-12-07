@@ -220,17 +220,16 @@ export const IMAGE_REGISTRY: Record<string, ImageAssetEntry> = {
   },
   'IMG-H003': {
     slotId: 'IMG-H003',
-    sourceId: 'SRC-OWNER-EXTERIOR',
-    label: 'Owner-approved shop exterior',
+    sourceId: 'SRC-OWNER-IRON-BRIDGE',
+    label: 'Iron Bridge, Exeter — Visit Us',
     filename: 'IMG-H003.webp',
     src: '/images/slots/IMG-H003.webp',
-    alt: 'Exterior photograph of Re-Style Barber in Exeter (awaiting owner-supplied photography)',
+    alt: 'Historic Iron Bridge in Exeter near Re-Style Barber at 5 Iron Bridge, EX4 3RB',
     focalPoint: '50% 50%',
     targetDimensions: { width: 3840, height: 2160 },
-    actualDimensions: null,
-    provenance: 'awaiting-owner',
-    publicationStatus: 'missing',
-    promptNote: 'Owner to supply real exterior photograph of the Exeter premises as public/images/slots/IMG-H003.webp.',
+    actualDimensions: { width: 1920, height: 1080 },
+    provenance: 'owner-supplied',
+    publicationStatus: 'production-ready',
   },
 };
 
