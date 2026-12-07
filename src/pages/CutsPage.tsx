@@ -20,8 +20,7 @@ export const CutsPage: React.FC<CutsPageProps> = ({ devOverlay }) => {
           <p className="eyebrow">Service menu</p>
           <h1 className="display-xl">Cuts &amp; prices</h1>
           <p className="lead muted">
-            Straightforward pricing and realistic appointment durations at Re-Style Barber in
-            Exeter.
+            Straightforward pricing at Re-Style Barber on Iron Bridge in Exeter.
           </p>
 
           <ul className="cut-list" style={{ marginTop: '2rem' }} aria-label="Full service menu">
@@ -34,7 +33,9 @@ export const CutsPage: React.FC<CutsPageProps> = ({ devOverlay }) => {
                   </div>
                   <div className="cut-row-meta">
                     <div className="cut-row-pricing">
-                      <span className="cut-duration">{service.durationMin} min</span>
+                      {service.durationMin && (
+                        <span className="cut-duration">{service.durationMin} min</span>
+                      )}
                       <span className="cut-price">£{service.pricePounds}</span>
                     </div>
                   </div>

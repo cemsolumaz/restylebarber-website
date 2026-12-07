@@ -40,8 +40,8 @@ export const Layout: React.FC<LayoutProps> = ({
         <div className="container header-inner">
           <Link className="brand-lockup" to="/" aria-label="Re-Style Barber Exeter home">
             <img
-              src="/images/brand/Re-Style-Logo.webp"
-              alt="Re-Style Barber Exeter"
+              src="/images/brand/LogoReStyle.png"
+              alt="Re-Style Barbers Exeter"
               className="brand-logo-header"
               decoding="async"
             />
@@ -93,8 +93,8 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="footer-grid">
             <Link className="brand-lockup" to="/" aria-label="Re-Style Barber Exeter home">
               <img
-                src="/images/brand/Re-Style-Logo.webp"
-                alt="Re-Style Barber Exeter"
+                src="/images/brand/LogoReStyle.png"
+                alt="Re-Style Barbers Exeter"
                 className="brand-logo-footer"
                 loading="lazy"
                 decoding="async"

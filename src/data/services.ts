@@ -2,56 +2,53 @@ export interface ServiceItem {
   id: string;
   name: string;
   description: string;
-  durationMin: number;
   pricePounds: number;
+  durationMin?: number;
 }
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'classic-cut',
-    name: 'Classic Haircut',
+    id: 'haircut',
+    name: 'Haircut',
     description:
-      'Scissor and clipper work shaped to your natural growth pattern, finished with a clean neckline.',
-    durationMin: 30,
-    pricePounds: 24,
+      'Scissor and clipper work tailored to your natural growth pattern, finished with a clean neckline.',
+    pricePounds: 18,
   },
   {
     id: 'skin-fade',
     name: 'Skin Fade',
     description:
-      'Seamless blend down to bare skin around the sides and back, balanced with textured length on top.',
-    durationMin: 40,
-    pricePounds: 28,
+      'Seamless blend down to bare skin around the sides and back, balanced with your preferred length on top.',
+    pricePounds: 20,
   },
   {
-    id: 'taper-fade',
-    name: 'Taper Fade',
-    description:
-      'Clean graduation around the temples and nape while preserving natural fullness through the sides.',
-    durationMin: 35,
-    pricePounds: 26,
+    id: 'students',
+    name: 'Students',
+    description: 'Full haircut tailored to your style at our student rate.',
+    pricePounds: 16,
   },
   {
-    id: 'scissor-restyle',
-    name: 'Scissor Cut & Restyle',
-    description:
-      'Full consultation and all-scissor tailoring for longer shapes, side partings or a new silhouette.',
-    durationMin: 45,
-    pricePounds: 32,
+    id: 'kids-under-12',
+    name: 'Kids Under 12',
+    description: 'Clean, patient haircut for children under 12.',
+    pricePounds: 16,
   },
   {
-    id: 'beard-trim',
-    name: 'Beard Trim & Line-Up',
-    description: 'Structured length balance, crisp cheek and necklines, and conditioning finish.',
-    durationMin: 20,
+    id: 'oaps',
+    name: 'OAPs',
+    description: 'Classic tailored haircut at our senior rate.',
     pricePounds: 15,
   },
   {
-    id: 'cut-and-beard',
-    name: 'Haircut & Beard Trim',
-    description:
-      'Any haircut or fade paired with full beard shaping in one unhurried visit.',
-    durationMin: 50,
-    pricePounds: 36,
+    id: 'clipper-cut',
+    name: 'Clipper Cut',
+    description: 'Even all-over clipper cut with neat, tapered edges and neckline.',
+    pricePounds: 14,
+  },
+  {
+    id: 'beard-trim',
+    name: 'Beard Trim',
+    description: 'Balanced length reduction with crisp cheek and neckline detailing.',
+    pricePounds: 10,
   },
 ];

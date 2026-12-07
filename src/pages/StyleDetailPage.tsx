@@ -155,8 +155,8 @@ export const StyleDetailPage: React.FC<StyleDetailPageProps> = ({ devOverlay }) 
 
               {mappedService && (
                 <p className="muted" style={{ marginTop: '0.85rem', fontSize: '0.88rem' }}>
-                  Suggested service: <strong>{mappedService.name}</strong> ({mappedService.durationMin}{' '}
-                  min · £{mappedService.pricePounds}).
+                  Suggested service: <strong>{mappedService.name}</strong> (£
+                  {mappedService.pricePounds}).
                 </p>
               )}
 

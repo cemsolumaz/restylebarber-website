@@ -211,8 +211,8 @@ export const MirrorRevealHero: React.FC<MirrorRevealHeroProps> = ({
         <div className="container hero-content">
           <div className="hero-copy">
             <img
-              src="/images/brand/Re-Style-Logo.webp"
-              alt="Re-Style Barber Exeter"
+              src="/images/brand/LogoReStyle.png"
+              alt="Re-Style Barbers Exeter"
               className="hero-brand-logo"
               fetchPriority="high"
               decoding="async"

@@ -51,7 +51,9 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
                   </div>
                   <div className="cut-row-meta">
                     <div className="cut-row-pricing">
-                      <span className="cut-duration">{service.durationMin} min</span>
+                      {service.durationMin && (
+                        <span className="cut-duration">{service.durationMin} min</span>
+                      )}
                       <span className="cut-price">£{service.pricePounds}</span>
                     </div>
                   </div>

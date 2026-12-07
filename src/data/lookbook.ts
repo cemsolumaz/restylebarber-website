@@ -33,7 +33,7 @@ export const LOOKBOOK_STYLES: LookbookStyle[] = [
       'A clean low graduation tucked tight around the ears and neckline so the sides stay fuller and grow out evenly. Works particularly well on straight to slightly wavy hair worn with natural movement on top.',
     whatToAskFor:
       'Keep the taper low around the ears and neckline. Leave enough length on top for a natural side parting.',
-    mappedServiceId: 'taper-fade',
+    mappedServiceId: 'haircut',
   },
   {
     slug: 'mid-skin-fade',
@@ -59,7 +59,7 @@ export const LOOKBOOK_STYLES: LookbookStyle[] = [
       'Brushed forward into a short, softly textured fringe with tight tapered sides that keep the outline crisp. Low-maintenance and practical for everyday wear without heavy styling.',
     whatToAskFor:
       'Short French crop with a lightly textured blunt fringe and tight tapered sides.',
-    mappedServiceId: 'classic-cut',
+    mappedServiceId: 'haircut',
   },
   {
     slug: 'classic-scissor-cut',
@@ -72,7 +72,7 @@ export const LOOKBOOK_STYLES: LookbookStyle[] = [
       'Tailored entirely with scissors to follow the natural crown and remove bulk without hard clipper lines. Leaves clean, tapered sideburns and a shape that holds together neatly between visits.',
     whatToAskFor:
       'All-scissor cut with a natural side parting, medium length on top and soft tapered edges around the ears.',
-    mappedServiceId: 'scissor-restyle',
+    mappedServiceId: 'haircut',
   },
   {
     slug: 'curly-taper',
@@ -88,7 +88,7 @@ export const LOOKBOOK_STYLES: LookbookStyle[] = [
       'Preserves full natural curl definition and height through the top while tightening the temples and nape into a crisp low taper. Balances clean edges with natural texture.',
     whatToAskFor:
       'Low taper at the temples and neckline, keeping natural curly length and shape through the top.',
-    mappedServiceId: 'taper-fade',
+    mappedServiceId: 'haircut',
   },
   {
     slug: 'crew-cut',
@@ -101,7 +101,7 @@ export const LOOKBOOK_STYLES: LookbookStyle[] = [
       'Short, structured and balanced slightly longer towards the front hairline so it frames the face cleanly. Finished with a soft neckline taper for a tidy grow-out.',
     whatToAskFor:
       'Short crew cut slightly longer at the front, with a soft taper around the ears and neckline.',
-    mappedServiceId: 'classic-cut',
+    mappedServiceId: 'haircut',
   },
 ];
 
