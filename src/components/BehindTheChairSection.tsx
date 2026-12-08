@@ -16,6 +16,8 @@ export const BehindTheChairSection: React.FC<BehindTheChairSectionProps> = ({
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const justSwipedRef = useRef(false);
 
   const openLightbox = (index: number, button: HTMLButtonElement) => {
     triggerRef.current = button;
@@ -34,6 +36,35 @@ export const BehindTheChairSection: React.FC<BehindTheChairSectionProps> = ({
       if (prev === null) return null;
       return (prev + delta + SHOP_GALLERY_SLOTS.length) % SHOP_GALLERY_SLOTS.length;
     });
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    justSwipedRef.current = false;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    const touch = e.changedTouches[0];
+    touchStartRef.current = null;
+    if (!start || !touch) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      justSwipedRef.current = true;
+      stepLightbox(dx < 0 ? 1 : -1);
+      window.setTimeout(() => {
+        justSwipedRef.current = false;
+      }, 250);
+    }
+  };
+
+  const handleMediaClick = () => {
+    if (justSwipedRef.current) return;
+    stepLightbox(1);
   };
 
   useEffect(() => {
@@ -161,12 +192,20 @@ export const BehindTheChairSection: React.FC<BehindTheChairSectionProps> = ({
                 </div>
               </div>
 
-              <div className="shop-lightbox-media">
+              <div
+                className="shop-lightbox-media"
+                onClick={handleMediaClick}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+                title="Click or swipe for next photograph"
+              >
                 <img
+                  key={activeAsset.slotId}
                   src={activeAsset.src}
                   alt={activeAsset.alt}
                   width={activeAsset.actualDimensions?.width}
                   height={activeAsset.actualDimensions?.height}
+                  draggable={false}
                 />
               </div>
 

@@ -756,6 +756,9 @@ textarea {
   overflow: hidden;
   background: var(--charcoal);
   border: 1px solid var(--steel-line);
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y;
 }
 
 .shop-lightbox-media img {
@@ -763,6 +766,16 @@ textarea {
   width: auto;
   max-width: 100%;
   object-fit: contain;
+  animation: lightboxFade 220ms var(--ease);
+}
+
+@keyframes lightboxFade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .shop-lightbox-caption {
