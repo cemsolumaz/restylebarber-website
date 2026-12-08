@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { getImageAsset } from '../data/imageRegistry';
 import { AssetImage } from './AssetImage';
 import { Reveal } from './Reveal';
@@ -114,63 +115,66 @@ export const BehindTheChairSection: React.FC<BehindTheChairSectionProps> = ({
         </div>
       </div>
 
-      {activeIndex !== null && activeAsset && (
-        <div
-          className="shop-lightbox on-dark"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Behind the Chair photograph viewer"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeLightbox();
-          }}
-        >
-          <div className="shop-lightbox-dialog">
-            <div className="shop-lightbox-toolbar">
-              <span className="shop-lightbox-counter">
-                {activeIndex + 1} / {SHOP_GALLERY_SLOTS.length}
-              </span>
-              <div className="shop-lightbox-controls">
-                <button
-                  type="button"
-                  className="btn btn-outline-light btn-sm"
-                  onClick={() => stepLightbox(-1)}
-                  aria-label="Previous photograph"
-                >
-                  Previous
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-outline-light btn-sm"
-                  onClick={() => stepLightbox(1)}
-                  aria-label="Next photograph"
-                >
-                  Next
-                </button>
-                <button
-                  ref={closeBtnRef}
-                  type="button"
-                  className="btn btn-light btn-sm"
-                  onClick={closeLightbox}
-                  aria-label="Close photograph viewer"
-                >
-                  Close
-                </button>
+      {activeIndex !== null &&
+        activeAsset &&
+        createPortal(
+          <div
+            className="shop-lightbox on-dark"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Behind the Chair photograph viewer"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeLightbox();
+            }}
+          >
+            <div className="shop-lightbox-dialog">
+              <div className="shop-lightbox-toolbar">
+                <span className="shop-lightbox-counter">
+                  {activeIndex + 1} / {SHOP_GALLERY_SLOTS.length}
+                </span>
+                <div className="shop-lightbox-controls">
+                  <button
+                    type="button"
+                    className="btn btn-outline-light btn-sm"
+                    onClick={() => stepLightbox(-1)}
+                    aria-label="Previous photograph"
+                  >
+                    Previous
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline-light btn-sm"
+                    onClick={() => stepLightbox(1)}
+                    aria-label="Next photograph"
+                  >
+                    Next
+                  </button>
+                  <button
+                    ref={closeBtnRef}
+                    type="button"
+                    className="btn btn-light btn-sm"
+                    onClick={closeLightbox}
+                    aria-label="Close photograph viewer"
+                  >
+                    Close
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <div className="shop-lightbox-media">
-              <img
-                src={activeAsset.src}
-                alt={activeAsset.alt}
-                width={activeAsset.actualDimensions?.width}
-                height={activeAsset.actualDimensions?.height}
-              />
-            </div>
+              <div className="shop-lightbox-media">
+                <img
+                  src={activeAsset.src}
+                  alt={activeAsset.alt}
+                  width={activeAsset.actualDimensions?.width}
+                  height={activeAsset.actualDimensions?.height}
+                />
+              </div>
 
-            <p className="shop-lightbox-caption">{activeAsset.alt}</p>
-          </div>
-        </div>
-      )}
+              <p className="shop-lightbox-caption">{activeAsset.alt}</p>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import { AssetImage } from '../components/AssetImage';
 import { Layout } from '../components/Layout';
@@ -168,44 +169,46 @@ export const StyleDetailPage: React.FC<StyleDetailPageProps> = ({ devOverlay }) 
         </div>
       </section>
 
-      {barberModeOpen && (
-        <div
-          className="barber-view-modal on-dark"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="barber-modal-title"
-        >
-          <div className="barber-view-inner">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="eyebrow" style={{ margin: 0 }}>
-                Show this to your barber
-              </span>
-              <button
-                ref={modalCloseRef}
-                type="button"
-                className="btn btn-outline-light btn-sm"
-                onClick={() => {
-                  setBarberModeOpen(false);
-                  showBarberTriggerRef.current?.focus();
-                }}
-              >
-                Close
-              </button>
-            </div>
+      {barberModeOpen &&
+        createPortal(
+          <div
+            className="barber-view-modal on-dark"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="barber-modal-title"
+          >
+            <div className="barber-view-inner">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="eyebrow" style={{ margin: 0 }}>
+                  Show this to your barber
+                </span>
+                <button
+                  ref={modalCloseRef}
+                  type="button"
+                  className="btn btn-outline-light btn-sm"
+                  onClick={() => {
+                    setBarberModeOpen(false);
+                    showBarberTriggerRef.current?.focus();
+                  }}
+                >
+                  Close
+                </button>
+              </div>
 
-            <div className="barber-view-photo">
-              <AssetImage slotId={activeAngle.slotId} loading="eager" />
-            </div>
+              <div className="barber-view-photo">
+                <AssetImage slotId={activeAngle.slotId} loading="eager" />
+              </div>
 
-            <div className="barber-view-ref">
-              <h2 id="barber-modal-title" className="display-md" style={{ marginBottom: '0.5rem' }}>
-                {style.shortTitle}
-              </h2>
-              <p className="ask-card-quote">“{style.whatToAskFor}”</p>
+              <div className="barber-view-ref">
+                <h2 id="barber-modal-title" className="display-md" style={{ marginBottom: '0.5rem' }}>
+                  {style.shortTitle}
+                </h2>
+                <p className="ask-card-quote">“{style.whatToAskFor}”</p>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </Layout>
   );
 };
