@@ -26,7 +26,7 @@ export const VisitPage: React.FC<VisitPageProps> = ({ devOverlay }) => {
             the shop.
           </p>
 
-          <div className="visit-grid" style={{ marginTop: '2.5rem' }}>
+          <div className="visit-grid visit-page-grid" style={{ marginTop: '2.5rem' }}>
             <div className="visit-panel">
               {openStatus.canCalculate && (
                 <div className="status-badge">
@@ -109,7 +109,7 @@ export const VisitPage: React.FC<VisitPageProps> = ({ devOverlay }) => {
               )}
             </div>
 
-            <div style={{ borderRadius: '3px', overflow: 'hidden' }}>
+            <div className="visit-bridge-media">
               <AssetImage slotId="IMG-H003" showOverlay={devOverlay} />
             </div>
           </div>
