@@ -649,6 +649,125 @@ textarea {
   border-top: 1px solid var(--steel-line);
 }
 
+/* BEHIND THE CHAIR */
+.behind-chair-spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.behind-chair-lead-wrap {
+  display: flex;
+}
+
+.behind-chair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.behind-chair-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--steel-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--charcoal);
+  cursor: zoom-in;
+  transition: border-color 0.25s ease;
+}
+
+.behind-chair-tile:hover {
+  border-color: var(--steel-line-strong);
+}
+
+.behind-chair-lead {
+  aspect-ratio: 4 / 3;
+}
+
+.behind-chair-square {
+  aspect-ratio: 1 / 1;
+}
+
+.behind-chair-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease);
+}
+
+.behind-chair-tile:hover img {
+  transform: scale(1.035);
+}
+
+/* Behind the Chair Lightbox */
+.shop-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(11, 12, 11, 0.94);
+  backdrop-filter: blur(6px);
+  animation: pageEnter 220ms var(--ease) both;
+}
+
+.shop-lightbox-dialog {
+  width: min(100%, 66rem);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.shop-lightbox-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.shop-lightbox-counter {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--steel);
+}
+
+.shop-lightbox-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.shop-lightbox-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--charcoal);
+  border: 1px solid var(--steel-line);
+}
+
+.shop-lightbox-media img {
+  max-height: 76vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.shop-lightbox-caption {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-light-muted);
+}
+
 /* SCENE D — AT THE CHAIR */
 .chair-grid {
   display: grid;
@@ -1270,6 +1389,21 @@ textarea {
   .look-spread-side {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
+  }
+
+  .behind-chair-spread {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: stretch;
+  }
+
+  .behind-chair-lead {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .behind-chair-grid {
+    gap: 1.15rem;
   }
 
   .lookbook-grid {

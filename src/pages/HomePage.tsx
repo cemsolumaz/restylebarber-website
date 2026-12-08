@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AssetImage } from '../components/AssetImage';
+import { BehindTheChairSection } from '../components/BehindTheChairSection';
 import { Layout } from '../components/Layout';
 import { MirrorRevealHero } from '../components/MirrorRevealHero';
 import { Reveal } from '../components/Reveal';
@@ -116,8 +117,11 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
         </div>
       </section>
 
+      {/* BEHIND THE CHAIR */}
+      <BehindTheChairSection devOverlay={devOverlay} />
+
       {/* SCENE D — AT THE CHAIR */}
-      <section className="section surface-ivory on-dark" aria-labelledby="at-chair-heading">
+      <section className="section surface-dark on-dark" aria-labelledby="at-chair-heading">
         <Reveal className="container chair-grid">
           <div className="chair-media">
             <AssetImage slotId="IMG-H002" showOverlay={devOverlay} />
@@ -146,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
       </section>
 
       {/* SCENE E — VISIT RE-STYLE */}
-      <section className="section surface-dark on-dark" aria-labelledby="visit-restyle-heading">
+      <section className="section surface-ivory on-dark" aria-labelledby="visit-restyle-heading">
         <Reveal className="container visit-grid">
           <div>
             <p className="eyebrow">Visit Re-Style</p>
