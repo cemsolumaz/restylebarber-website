@@ -60,32 +60,6 @@ export const LOOKBOOK_STYLES: LookbookStyle[] = [
     mappedServiceId: 'students',
   },
   {
-    slug: 'kids-under-12',
-    title: 'Kids Under 12 — £16',
-    shortTitle: 'KIDS UNDER 12',
-    homeLinkLabel: 'See kids under 12',
-    masterSlotId: 'IMG-V008',
-    angles: [{ id: 'side-three-quarter', label: 'Side three-quarter', slotId: 'IMG-V008' }],
-    description:
-      'A clean, patient haircut shaped for comfort and easy everyday brushing. Neat around the ears and collar without harsh lines so it stays tidy for school and weekends.',
-    whatToAskFor:
-      'Neat short sides with soft scissor length on top, easy to brush without product.',
-    mappedServiceId: 'kids-under-12',
-  },
-  {
-    slug: 'oaps',
-    title: 'OAPs — £15',
-    shortTitle: 'OAPS',
-    homeLinkLabel: 'See OAPs cut',
-    masterSlotId: 'IMG-V009',
-    angles: [{ id: 'side-three-quarter', label: 'Side three-quarter', slotId: 'IMG-V009' }],
-    description:
-      'Traditional short back and sides or classic all-scissor cut tailored at our senior rate. Finished with neat sideburns, tidy ear detailing and a natural neckline.',
-    whatToAskFor:
-      'Classic short back and sides with scissor work on top, tidy sideburns and a natural tapered neckline.',
-    mappedServiceId: 'oaps',
-  },
-  {
     slug: 'clipper-cut',
     title: 'Clipper Cut — £14',
     shortTitle: 'CLIPPER CUT',

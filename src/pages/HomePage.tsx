@@ -23,7 +23,7 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
   const telHref = loc.phone ? `tel:${loc.phone.replace(/[^+\d]/g, '')}` : '';
   const featuredPrimary = LOOKBOOK_STYLES[0]; // Haircut
   const featuredSideA = LOOKBOOK_STYLES[1]; // Skin Fade
-  const featuredSideB = LOOKBOOK_STYLES[6]; // Beard Trim
+  const featuredSideB = LOOKBOOK_STYLES[4]; // Beard Trim
 
   return (
     <Layout devOverlay={devOverlay}>

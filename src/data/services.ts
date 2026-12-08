@@ -28,18 +28,6 @@ export const SERVICES: ServiceItem[] = [
     pricePounds: 16,
   },
   {
-    id: 'kids-under-12',
-    name: 'Kids Under 12',
-    description: 'Clean, patient haircut for children under 12.',
-    pricePounds: 16,
-  },
-  {
-    id: 'oaps',
-    name: 'OAPs',
-    description: 'Classic tailored haircut at our senior rate.',
-    pricePounds: 15,
-  },
-  {
     id: 'clipper-cut',
     name: 'Clipper Cut',
     description: 'Even all-over clipper cut with neat, tapered edges and neckline.',

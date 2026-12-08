@@ -37,7 +37,7 @@ export const LookbookPage: React.FC<LookbookPageProps> = ({ devOverlay }) => {
           <p className="eyebrow">Editorial style inspiration</p>
           <h1 className="display-xl">Lookbook</h1>
           <p className="lead muted">
-            Seven haircut and grooming references matching our Cuts &amp; prices menu. Share, save
+            Five haircut and grooming references matching our Cuts &amp; prices menu. Share, save
             or show any look directly to your barber in the chair.
           </p>
 
