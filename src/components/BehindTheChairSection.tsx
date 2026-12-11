@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { getImageAsset } from '../data/imageRegistry';
 import { AssetImage } from './AssetImage';
@@ -8,11 +8,16 @@ interface BehindTheChairSectionProps {
   devOverlay?: boolean;
 }
 
-const SHOP_GALLERY_SLOTS = ['IMG-S001', 'IMG-S002', 'IMG-S003', 'IMG-S004', 'IMG-S005'] as const;
+const ALL_SHOP_SLOTS = ['IMG-S001', 'IMG-S002', 'IMG-S003', 'IMG-S004', 'IMG-S005'] as const;
 
 export const BehindTheChairSection: React.FC<BehindTheChairSectionProps> = ({
   devOverlay = false,
 }) => {
+  const visibleSlots = useMemo(
+    () => ALL_SHOP_SLOTS.filter((slotId) => !getImageAsset(slotId)?.hidden),
+    []
+  );
+
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -33,8 +38,8 @@ export const BehindTheChairSection: React.FC<BehindTheChairSectionProps> = ({
 
   const stepLightbox = (delta: number) => {
     setActiveIndex((prev) => {
-      if (prev === null) return null;
-      return (prev + delta + SHOP_GALLERY_SLOTS.length) % SHOP_GALLERY_SLOTS.length;
+      if (prev === null || visibleSlots.length === 0) return null;
+      return (prev + delta + visibleSlots.length) % visibleSlots.length;
     });
   };
 
@@ -91,9 +96,9 @@ export const BehindTheChairSection: React.FC<BehindTheChairSectionProps> = ({
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeIndex]);
+  }, [activeIndex, visibleSlots.length]);
 
-  const activeAsset = activeIndex !== null ? getImageAsset(SHOP_GALLERY_SLOTS[activeIndex]) : null;
+  const activeAsset = activeIndex !== null ? getImageAsset(visibleSlots[activeIndex]) : null;
 
   return (
     <section
@@ -113,36 +118,22 @@ export const BehindTheChairSection: React.FC<BehindTheChairSectionProps> = ({
           </p>
         </Reveal>
 
-        <div className="behind-chair-spread">
-          <Reveal className="behind-chair-lead-wrap">
-            <button
-              type="button"
-              className="behind-chair-tile behind-chair-lead"
-              onClick={(e) => openLightbox(0, e.currentTarget)}
-              aria-label="View full-size photograph: Barber portrait inside Re-Style Barber"
-            >
-              <AssetImage slotId="IMG-S001" showOverlay={devOverlay} />
-            </button>
-          </Reveal>
-
-          <div className="behind-chair-grid">
-            {SHOP_GALLERY_SLOTS.slice(1).map((slotId, idx) => {
-              const asset = getImageAsset(slotId);
-              const galleryIndex = idx + 1;
-              return (
-                <Reveal key={slotId} delayMs={(idx + 1) * 70}>
-                  <button
-                    type="button"
-                    className="behind-chair-tile behind-chair-square"
-                    onClick={(e) => openLightbox(galleryIndex, e.currentTarget)}
-                    aria-label={`View full-size photograph: ${asset?.alt || `Shop photograph ${galleryIndex}`}`}
-                  >
-                    <AssetImage slotId={slotId} showOverlay={devOverlay} />
-                  </button>
-                </Reveal>
-              );
-            })}
-          </div>
+        <div className="behind-chair-grid-2x2">
+          {visibleSlots.map((slotId, idx) => {
+            const asset = getImageAsset(slotId);
+            return (
+              <Reveal key={slotId} delayMs={idx * 70}>
+                <button
+                  type="button"
+                  className="behind-chair-tile behind-chair-salon"
+                  onClick={(e) => openLightbox(idx, e.currentTarget)}
+                  aria-label={`View full-size photograph: ${asset?.alt || `Shop photograph ${idx + 1}`}`}
+                >
+                  <AssetImage slotId={slotId} showOverlay={devOverlay} />
+                </button>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
 
@@ -161,7 +152,7 @@ export const BehindTheChairSection: React.FC<BehindTheChairSectionProps> = ({
             <div className="shop-lightbox-dialog">
               <div className="shop-lightbox-toolbar">
                 <span className="shop-lightbox-counter">
-                  {activeIndex + 1} / {SHOP_GALLERY_SLOTS.length}
+                  {activeIndex + 1} / {visibleSlots.length}
                 </span>
                 <div className="shop-lightbox-controls">
                   <button

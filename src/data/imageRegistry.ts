@@ -26,6 +26,7 @@ export interface ImageAssetEntry {
   actualDimensions: { width: number; height: number } | null;
   provenance: ImageProvenance;
   publicationStatus: PublicationStatus;
+  hidden?: boolean;
   hasMirrorMask?: boolean;
   mirrorMask?: MirrorMaskSpec;
   promptNote?: string;
@@ -206,15 +207,16 @@ export const IMAGE_REGISTRY: Record<string, ImageAssetEntry> = {
   'IMG-S001': {
     slotId: 'IMG-S001',
     sourceId: 'SRC-OWNER-SHOP-A',
-    label: 'Behind the Chair — Lead portrait (A)',
+    label: 'Behind the Chair — Berkan portrait (A)',
     filename: 'IMG-S001.webp',
     src: '/images/slots/IMG-S001.webp',
-    alt: 'Barber portrait inside Re-Style Barber in Exeter',
+    alt: 'Barber portrait (Berkan) inside Re-Style Barber in Exeter',
     focalPoint: '56% 24%',
     targetDimensions: { width: 1448, height: 1086 },
     actualDimensions: { width: 1448, height: 1086 },
     provenance: 'owner-supplied',
     publicationStatus: 'production-ready',
+    hidden: true,
   },
   'IMG-S002': {
     slotId: 'IMG-S002',
