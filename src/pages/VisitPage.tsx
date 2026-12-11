@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { AssetImage } from '../components/AssetImage';
 import { Layout } from '../components/Layout';
 import { businessConfig, isShopOpenNowLondon } from '../data/businessConfig';
+import { BUSINESS_SUMMARY } from '../data/seoConfig';
+import { trackInteraction } from '../utils/analytics';
 
 interface VisitPageProps {
   devOverlay: boolean;
@@ -19,12 +21,9 @@ export const VisitPage: React.FC<VisitPageProps> = ({ devOverlay }) => {
     <Layout devOverlay={devOverlay}>
       <section className="section surface-dark on-dark">
         <div className="container">
-          <p className="eyebrow">Visit Re-Style Barber</p>
-          <h1 className="display-xl">Exeter, England</h1>
-          <p className="lead muted">
-            Verified address, opening hours and direct contact details appear here once confirmed by
-            the shop.
-          </p>
+          <p className="eyebrow">Visit Re-Style Barbers</p>
+          <h1 className="display-xl">Iron Bridge, Exeter</h1>
+          <p className="lead muted">{BUSINESS_SUMMARY}</p>
 
           <div className="visit-grid visit-page-grid" style={{ marginTop: '2.5rem' }}>
             <div className="visit-panel">
@@ -41,11 +40,11 @@ export const VisitPage: React.FC<VisitPageProps> = ({ devOverlay }) => {
               <ul className="visit-meta-list">
                 <li>
                   <span className="visit-meta-label">Address</span>
-                  <span>
+                  <address className="visit-address-text">
                     {loc.streetAddress
-                      ? `${loc.streetAddress}, ${loc.city}${loc.postcode ? ` ${loc.postcode}` : ''}, United Kingdom`
-                      : `${loc.city}, ${loc.county} (full street address awaiting owner confirmation)`}
-                  </span>
+                      ? `${loc.streetAddress}, ${loc.city}, ${loc.county} ${loc.postcode}, United Kingdom`
+                      : `${loc.city}, ${loc.county}`}
+                  </address>
                 </li>
 
                 {loc.openingHours.length > 0 && (
@@ -68,7 +67,11 @@ export const VisitPage: React.FC<VisitPageProps> = ({ devOverlay }) => {
                 {loc.phone && (
                   <li>
                     <span className="visit-meta-label">Telephone</span>
-                    <a className="editorial-link" href={`tel:${loc.phone.replace(/[^+\d]/g, '')}`}>
+                    <a
+                      className="editorial-link"
+                      href={`tel:${loc.phone.replace(/[^+\d]/g, '')}`}
+                      onClick={() => trackInteraction('tel_click', 'visit_panel')}
+                    >
                       {loc.phone}
                     </a>
                   </li>
@@ -90,6 +93,7 @@ export const VisitPage: React.FC<VisitPageProps> = ({ devOverlay }) => {
                       href={loc.directionsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackInteraction('directions_click', 'visit_panel')}
                     >
                       Get directions
                     </a>
@@ -102,6 +106,7 @@ export const VisitPage: React.FC<VisitPageProps> = ({ devOverlay }) => {
                   <a
                     className="btn btn-oxblood"
                     href={`tel:${loc.phone.replace(/[^+\d]/g, '')}`}
+                    onClick={() => trackInteraction('tel_click', 'visit_cta')}
                   >
                     Call {loc.phone}
                   </a>

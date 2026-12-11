@@ -1,0 +1,42 @@
+# Re-Style Barbers — Exeter, Devon (https://restylebarber.co.uk/)
+# Public search crawlers & AI search retrieval bots are explicitly permitted.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Search & Citation Crawlers (search retrieval, not model training)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# AI Model Training Crawlers — held back by default pending explicit owner approval
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://restylebarber.co.uk/sitemap.xml

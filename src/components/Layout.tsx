@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { businessConfig } from '../data/businessConfig';
+import { useRouteSeo } from '../hooks/useRouteSeo';
+import { trackInteraction } from '../utils/analytics';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -13,6 +15,7 @@ export const Layout: React.FC<LayoutProps> = ({
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  useRouteSeo();
   const phone = businessConfig.verifiedLocation.phone;
   const telHref = phone ? `tel:${phone.replace(/[^+\d]/g, '')}` : '';
 
@@ -76,7 +79,11 @@ export const Layout: React.FC<LayoutProps> = ({
               </li>
             </ul>
             {telHref && (
-              <a className="btn btn-oxblood btn-sm" href={telHref}>
+              <a
+                className="btn btn-oxblood btn-sm"
+                href={telHref}
+                onClick={() => trackInteraction('tel_click', 'header')}
+              >
                 Call {phone}
               </a>
             )}

@@ -28,9 +28,9 @@ export interface BusinessConfig {
 }
 
 export const businessConfig: BusinessConfig = {
-  brandName: 'Re-Style Barber',
+  brandName: 'Re-Style Barbers',
   city: 'Exeter',
-  country: 'England',
+  country: 'United Kingdom',
   domain: 'restylebarber.co.uk',
   canonicalOrigin: 'https://restylebarber.co.uk',
   locale: 'en-GB',

@@ -12,7 +12,8 @@ export const Reveal: React.FC<RevealProps> = ({
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  // Start visible during SSR so static HTML is 100% readable without JS
+  const [visible, setVisible] = useState(typeof window === 'undefined');
 
   useEffect(() => {
     const prefersReduced =

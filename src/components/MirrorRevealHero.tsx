@@ -217,13 +217,16 @@ export const MirrorRevealHero: React.FC<MirrorRevealHeroProps> = ({
               fetchPriority="high"
               decoding="async"
             />
+            <p className="eyebrow" style={{ marginBottom: '0.45rem' }}>
+              Re-Style Barbers — Men’s Barber in Exeter
+            </p>
             <h1 id="hero-headline" className="display-xl hero-headline">
               LOOKING SHARP,
               <br />
               EXETER.
             </h1>
             <p className="hero-support">
-              Find your next cut at Re-Style Barber in Exeter.
+              Independent men’s barbershop on Iron Bridge in Exeter, Devon.
             </p>
             <div className="hero-actions" ref={heroActionRef}>
               <Link className="btn btn-light" to="/cuts">

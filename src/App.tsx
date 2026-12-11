@@ -1,11 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AssetRegistryPage } from './pages/AssetRegistryPage';
 import { CutsPage } from './pages/CutsPage';
 import { HomePage } from './pages/HomePage';
 import { LookbookPage } from './pages/LookbookPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { StyleDetailPage } from './pages/StyleDetailPage';
 import { VisitPage } from './pages/VisitPage';
+
+export const AppRoutes: React.FC<{ devOverlay?: boolean }> = ({ devOverlay = false }) => (
+  <Routes>
+    <Route path="/" element={<HomePage devOverlay={devOverlay} />} />
+    <Route path="/cuts" element={<CutsPage devOverlay={devOverlay} />} />
+    <Route path="/lookbook" element={<LookbookPage devOverlay={devOverlay} />} />
+    <Route path="/lookbook/:style" element={<StyleDetailPage devOverlay={devOverlay} />} />
+    <Route path="/visit" element={<VisitPage devOverlay={devOverlay} />} />
+    {import.meta.env.DEV && <Route path="/asset-registry" element={<AssetRegistryPage />} />}
+    <Route path="*" element={<NotFoundPage />} />
+  </Routes>
+);
 
 export const App: React.FC = () => {
   const [devOverlay, setDevOverlay] = useState(false);
@@ -32,15 +45,7 @@ export const App: React.FC = () => {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage devOverlay={devOverlay} />} />
-        <Route path="/cuts" element={<CutsPage devOverlay={devOverlay} />} />
-        <Route path="/lookbook" element={<LookbookPage devOverlay={devOverlay} />} />
-        <Route path="/lookbook/:style" element={<StyleDetailPage devOverlay={devOverlay} />} />
-        <Route path="/visit" element={<VisitPage devOverlay={devOverlay} />} />
-        {import.meta.env.DEV && <Route path="/asset-registry" element={<AssetRegistryPage />} />}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <AppRoutes devOverlay={devOverlay} />
     </BrowserRouter>
   );
 };

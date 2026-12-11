@@ -7,7 +7,9 @@ import { MirrorRevealHero } from '../components/MirrorRevealHero';
 import { Reveal } from '../components/Reveal';
 import { businessConfig, isShopOpenNowLondon } from '../data/businessConfig';
 import { LOOKBOOK_STYLES } from '../data/lookbook';
+import { BUSINESS_SUMMARY, VERIFIED_FAQS } from '../data/seoConfig';
 import { SERVICES } from '../data/services';
+import { trackInteraction } from '../utils/analytics';
 
 interface HomePageProps {
   devOverlay: boolean;
@@ -149,21 +151,22 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
         </Reveal>
       </section>
 
-      {/* SCENE E — VISIT RE-STYLE */}
+      {/* SCENE E — VISIT RE-STYLE & FAQ */}
       <section className="section surface-ivory on-dark" aria-labelledby="visit-restyle-heading">
         <Reveal className="container visit-grid">
           <div>
-            <p className="eyebrow">Visit Re-Style</p>
+            <p className="eyebrow">Visit Re-Style Barbers</p>
             <h2 id="visit-restyle-heading" className="display-lg">
-              Exeter, Devon
+              Iron Bridge, Exeter
             </h2>
-            <p className="lead muted">
-              Find us on Iron Bridge in Exeter, call the shop directly or check directions before
-              you head over.
-            </p>
+            <p className="lead muted">{BUSINESS_SUMMARY}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.75rem' }}>
               {telHref && (
-                <a className="btn btn-oxblood" href={telHref}>
+                <a
+                  className="btn btn-oxblood"
+                  href={telHref}
+                  onClick={() => trackInteraction('tel_click', 'home_visit')}
+                >
                   Call {loc.phone}
                 </a>
               )}
@@ -186,12 +189,12 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
 
             <ul className="visit-meta-list">
               <li>
-                <span className="visit-meta-label">Location</span>
-                <span>
+                <span className="visit-meta-label">Address</span>
+                <address className="visit-address-text">
                   {loc.streetAddress
-                    ? `${loc.streetAddress}, ${loc.city}${loc.postcode ? ` ${loc.postcode}` : ''}, United Kingdom`
+                    ? `${loc.streetAddress}, ${loc.city}, ${loc.county} ${loc.postcode}, United Kingdom`
                     : `${loc.city}, ${loc.county}`}
-                </span>
+                </address>
               </li>
 
               {openStatus.todayLabel && (
@@ -204,7 +207,11 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
               {telHref && (
                 <li>
                   <span className="visit-meta-label">Telephone</span>
-                  <a className="editorial-link" href={telHref}>
+                  <a
+                    className="editorial-link"
+                    href={telHref}
+                    onClick={() => trackInteraction('tel_click', 'home_panel')}
+                  >
                     {loc.phone}
                   </a>
                 </li>
@@ -217,6 +224,7 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
                     href={loc.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackInteraction('directions_click', 'home_panel')}
                   >
                     Get directions
                   </a>
@@ -225,6 +233,24 @@ export const HomePage: React.FC<HomePageProps> = ({ devOverlay }) => {
             </ul>
           </div>
         </Reveal>
+
+        <div className="container faq-section-wrap">
+          <Reveal>
+            <p className="eyebrow">Common questions</p>
+            <h2 className="display-md">Frequently asked questions</h2>
+            <div className="faq-list">
+              {VERIFIED_FAQS.map((faq) => (
+                <details key={faq.question} className="faq-item">
+                  <summary>
+                    <span>{faq.question}</span>
+                    <span className="faq-plus" aria-hidden="true" />
+                  </summary>
+                  <p className="faq-answer">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </section>
     </Layout>
   );

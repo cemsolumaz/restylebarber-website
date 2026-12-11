@@ -875,6 +875,79 @@ textarea {
   margin-bottom: 0.2rem;
 }
 
+.visit-address-text {
+  font-style: normal;
+  color: var(--warm-white);
+}
+
+/* Hairline FAQ Accordion */
+.faq-section-wrap {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--steel-line);
+}
+
+.faq-list {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--steel-line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--steel-line);
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--warm-white);
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plus {
+  position: relative;
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+}
+
+.faq-plus::before,
+.faq-plus::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: var(--steel);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s var(--ease);
+}
+
+.faq-plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-item[open] .faq-plus::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.faq-answer {
+  margin: 0 0 1.2rem;
+  color: var(--text-light-muted);
+  max-width: 48rem;
+  font-size: 0.95rem;
+}
+
 /* LOOKBOOK & STYLE DETAIL */
 .lookbook-grid {
   display: grid;
